@@ -22,7 +22,7 @@ export default function (pi: ExtensionAPI) {
 
     queuedFollowUps += 1;
     const noun = queuedFollowUps === 1 ? "message" : "messages";
-    ctx.ui.setStatus("aurelian-queue", `↳ ${queuedFollowUps} follow-up ${noun} queued (Alt+Enter)`);
+    ctx.ui.setStatus("aurelian-queue", `↳ ${queuedFollowUps} follow-up ${noun} queued (⌥+Enter)`);
   });
 
   pi.on("agent_settled", (_event, ctx) => {
