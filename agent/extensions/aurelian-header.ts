@@ -10,6 +10,8 @@ const wordmark = [
   "  ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝",
   "  Think clearly. Build deliberately.",
   "",
+  "  A development agent that helps you reason through decisions, build with intent,",
+  "  and grow your engineering judgment.",
 ];
 
 export default function (pi: ExtensionAPI) {
@@ -18,9 +20,13 @@ export default function (pi: ExtensionAPI) {
 
     ctx.ui.setHeader((_tui, theme) => ({
       render(width: number): string[] {
-        return wordmark.map((line, index) => {
-          // Clip plain text before adding ANSI colors so escape sequences stay intact.
-          return theme.fg(index < 6 ? "accent" : "muted", line.slice(0, Math.max(0, width)));
+        const verticalBalance = Array.from({ length: Math.max(0, Math.floor((24 - wordmark.length) / 2)) }, () => "");
+        return [...verticalBalance, ...wordmark].map((line, index) => {
+          // Center each line in the available terminal width, clipping first so ANSI stays intact.
+          const clipped = line.slice(0, Math.max(0, width));
+          const centered = " ".repeat(Math.max(0, Math.floor((width - clipped.length) / 2))) + clipped;
+          const wordmarkIndex = index - verticalBalance.length;
+          return theme.fg(wordmarkIndex >= 0 && wordmarkIndex < 6 ? "accent" : "muted", centered);
         });
       },
       invalidate() {},
