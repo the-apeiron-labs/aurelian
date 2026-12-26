@@ -22,7 +22,7 @@
     "prepack": "npm run build"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.19.0"
   },
   "license": "MIT",
   "devDependencies": {
@@ -30,6 +30,6 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@earendil-works/pi-coding-agent": "^0.87.0"
+    "@earendil-works/pi-coding-agent": "^1.12.0"
   }
 }
