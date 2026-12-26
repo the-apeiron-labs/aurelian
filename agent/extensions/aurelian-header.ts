@@ -15,7 +15,24 @@ const wordmark = [
 ];
 
 export default function (pi: ExtensionAPI) {
+  let queuedFollowUps = 0;
+
+  pi.on("input", (event, ctx) => {
+    if (ctx.mode !== "tui" || event.streamingBehavior !== "followUp") return;
+
+    queuedFollowUps += 1;
+    const noun = queuedFollowUps === 1 ? "message" : "messages";
+    ctx.ui.setStatus("aurelian-queue", `↳ ${queuedFollowUps} follow-up ${noun} queued (Alt+Enter)`);
+  });
+
+  pi.on("agent_settled", (_event, ctx) => {
+    queuedFollowUps = 0;
+    if (ctx.mode === "tui") ctx.ui.setStatus("aurelian-queue", undefined);
+  });
+
   pi.on("session_start", (_event, ctx) => {
+    queuedFollowUps = 0;
+    if (ctx.mode === "tui") ctx.ui.setStatus("aurelian-queue", undefined);
     if (ctx.mode !== "tui") return;
 
     ctx.ui.setHeader((_tui, theme) => ({
