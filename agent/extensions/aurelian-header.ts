@@ -10,8 +10,8 @@ const wordmark = [
   "  ╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝",
   "  Think clearly. Build deliberately.",
   "",
-  "  A development agent that helps you reason through decisions, build with intent,",
-  "  and grow your engineering judgment.",
+  "  An AI development agent that sharpens your thinking and judgment,",
+  "  so you can make better decisions and build with intent.",
 ];
 
 export default function (pi: ExtensionAPI) {
