@@ -32,10 +32,5 @@ export default function (pi: ExtensionAPI) {
       invalidate() {},
     }));
 
-    // Remove Pi's built-in status/context footer for a quieter interface.
-    ctx.ui.setFooter(() => ({
-      render(_width: number): string[] { return []; },
-      invalidate() {},
-    }));
   });
 }
