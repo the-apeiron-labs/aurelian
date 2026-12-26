@@ -1,3 +1,4 @@
 {
-  "quietStartup": "header"
+  "quietStartup": "header",
+  "theme": "aurelian-light/aurelian-dark"
 }
