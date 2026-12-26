@@ -25,6 +25,7 @@ function run(command: string, args: string[]): Promise<number> {
   });
 }
 
+
 export async function main(args: string[]): Promise<void> {
   await initializeAgentHome();
 
