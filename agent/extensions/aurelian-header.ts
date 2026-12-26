@@ -19,8 +19,8 @@ export default function (pi: ExtensionAPI) {
     ctx.ui.setHeader((_tui, theme) => ({
       render(width: number): string[] {
         return wordmark.map((line, index) => {
-          const styled = theme.fg(index < 6 ? "accent" : "muted", line);
-          return styled.length > width ? styled.slice(0, width) : styled;
+          // Clip plain text before adding ANSI colors so escape sequences stay intact.
+          return theme.fg(index < 6 ? "accent" : "muted", line.slice(0, Math.max(0, width)));
         });
       },
       invalidate() {},
